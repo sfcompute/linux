@@ -353,8 +353,8 @@ static int ovs_ct_set_mark(struct nf_conn *ct, struct sw_flow_key *key,
 		WRITE_ONCE(ct->mark, new_mark);
 		if (nf_ct_is_confirmed(ct))
 			nf_conntrack_event_cache(IPCT_MARK, ct);
-		key->ct.mark = new_mark;
 	}
+	key->ct.mark = new_mark;
 
 	return 0;
 #else
